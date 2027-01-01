@@ -344,6 +344,8 @@ dialog::backdrop { background: #222e26a6; }
   transform: scaleX(0);
 }
 
+.ink-flock, .mist-control { display: none; }
+
 @media screen and (prefers-reduced-motion: no-preference) {
   .hero { isolation: isolate; overflow: hidden; }
   .hero-inner { position: relative; z-index: 1; }
@@ -352,8 +354,49 @@ dialog::backdrop { background: #222e26a6; }
     position: absolute;
     inset: 12% -10% 0 24%;
     pointer-events: none;
-    background: radial-gradient(ellipse 52% 23% at 65% 65%, #fffcf0a3, transparent);
-    animation: passing-mist 4.8s ease-out both;
+    background:
+      radial-gradient(ellipse 46% 10% at 69% 64%, #fffcf0cf, transparent),
+      radial-gradient(ellipse 32% 9% at 42% 71%, #f2efe3bf, transparent),
+      radial-gradient(ellipse 36% 7% at 83% 47%, #fffbefb0, transparent);
+    animation: valley-mist 10s ease-in-out -4s infinite alternate;
+  }
+  .ink-flock {
+    position: absolute;
+    display: block;
+    left: 53%;
+    top: 29%;
+    width: clamp(70px, 8vw, 125px);
+    height: 35px;
+    pointer-events: none;
+    animation: mountain-flight 19s linear -5s infinite;
+  }
+  .swallow {
+    position: absolute;
+    width: 22%;
+    height: 12px;
+    background: #364438;
+    clip-path: polygon(0 12%, 22% 21%, 48% 57%, 65% 20%, 100% 0, 72% 39%, 50% 85%, 37% 60%, 16% 31%);
+    animation: wingbeat 1.25s ease-in-out infinite alternate;
+  }
+  .swallow:nth-child(2) { left: 39%; top: 17px; width: 17%; height: 9px; animation-delay: -.8s; }
+  .swallow:nth-child(3) { left: 75%; top: 5px; width: 14%; height: 7px; animation-delay: -.4s; }
+  .mist-control {
+    position: absolute; z-index: 2; right: 12px; bottom: 8px;
+    display: flex; align-items: center; gap: 4px; padding: 3px 7px;
+    background: #fbf8efdb; border-radius: 3px; font-size: 12px; color: var(--pine); cursor: pointer;
+  }
+  .mist-control input { accent-color: var(--pine); }
+  .hero:has(.mist-control input:checked)::after,
+  .hero:has(.mist-control input:checked) :is(.ink-flock, .swallow) { animation-play-state: paused; }
+  @keyframes mountain-flight {
+    0% { opacity: 0; transform: translate(-5vw, 10px); }
+    10%, 86% { opacity: .87; }
+    50% { transform: translate(10vw, -16px); }
+    100% { opacity: 0; transform: translate(25vw, -4px); }
+  }
+  @keyframes wingbeat {
+    from { transform: rotate(-6deg) scaleY(.55); }
+    to { transform: rotate(3deg) scaleY(1.07); }
   }
   .hero h1, .hero p, .hero-link, .post-preview.in-view, .aside-panel.in-view {
     animation: ink-arrive 620ms cubic-bezier(.2,.7,.2,1) backwards;
@@ -368,8 +411,8 @@ dialog::backdrop { background: #222e26a6; }
     from { opacity: .35; transform: translateY(9px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  @keyframes passing-mist {
-    from { opacity: .85; transform: translateX(-7%); }
-    to { opacity: 0; transform: translateX(6%); }
+  @keyframes valley-mist {
+    from { opacity: .42; transform: translate(-9%, 2%); }
+    to { opacity: .94; transform: translate(7%, -2%); }
   }
 }
