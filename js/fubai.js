@@ -6,7 +6,7 @@ if (landscape) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   function setMotion(playing) {
     landscape.dataset.motion = playing ? 'playing' : 'paused';
-    control.textContent = playing ? 'Ⅱ  暂停山景' : '▷  播放山景';
+    control.textContent = playing ? 'Ⅱ  暂停山景动效' : '▷  播放山景动效';
   }
   setMotion(!reduced.matches);
   control.hidden = false;

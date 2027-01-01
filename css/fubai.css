@@ -360,66 +360,66 @@ dialog::backdrop { background: #222e26a6; }
   .hero::before { z-index: 1; pointer-events: none; }
   .hero-inner { position: relative; z-index: 2; }
   .moving-landscape {
-    position: absolute; inset: -3%; background: inherit; pointer-events: none;
-    animation: mountain-pan 12s ease-in-out -3s infinite alternate;
+    position: absolute; inset: -6%; background: inherit; pointer-events: none;
+    animation: mountain-pan 7s ease-in-out -2s infinite alternate;
   }
   @keyframes mountain-pan {
-    from { transform: translateX(-1%) scale(1); }
-    to { transform: translateX(1.5%) scale(1.09); }
+    from { transform: translate(-3%, 1%); }
+    to { transform: translate(3%, -1%) scale(1.12); }
   }
   .hero::after {
     content: "";
     position: absolute;
-    inset: 12% -10% 0 24%;
+    inset: 6% -15% 0 20%;
     pointer-events: none;
     background:
-      radial-gradient(ellipse 46% 10% at 69% 64%, #fffcf0cf, transparent),
-      radial-gradient(ellipse 32% 9% at 42% 71%, #f2efe3bf, transparent),
-      radial-gradient(ellipse 36% 7% at 83% 47%, #fffbefb0, transparent);
-    animation: valley-mist 6s ease-in-out -2s infinite alternate;
+      radial-gradient(ellipse 42% 13% at 76% 70%, #fffaf0e8, transparent),
+      radial-gradient(ellipse 36% 11% at 51% 62%, #f8f3e4d6, transparent),
+      radial-gradient(ellipse 31% 9% at 85% 47%, #fffbefd9, transparent);
+    animation: valley-mist 5s ease-in-out -1.25s infinite alternate;
   }
   .ink-flock {
     position: absolute;
     display: block;
-    left: 53%;
-    top: 18%;
+    left: 40%;
+    top: 15%;
     z-index: 1;
-    width: clamp(105px, 12vw, 205px);
-    height: 35px;
+    width: clamp(118px, 15vw, 250px);
+    height: 54px;
     pointer-events: none;
-    animation: mountain-flight 9s linear -2s infinite;
+    animation: mountain-flight 6s linear -1.4s infinite;
   }
   .swallow {
     position: absolute;
-    width: 22%;
-    height: clamp(14px, 1.25vw, 22px);
-    background: #364438;
+    width: 25%;
+    height: clamp(17px, 1.7vw, 28px);
+    background: #273b31;
     clip-path: polygon(0 12%, 22% 21%, 48% 57%, 65% 20%, 100% 0, 72% 45%, 56% 67%, 46% 98%, 45% 76%, 34% 62%, 16% 35%);
-    animation: wingbeat 1.25s ease-in-out infinite alternate;
+    animation: wingbeat .58s ease-in-out infinite alternate;
   }
-  .swallow:nth-child(2) { left: 39%; top: 17px; width: 17%; animation-delay: -.8s; }
-  .swallow:nth-child(3) { left: 75%; top: 5px; width: 14%; animation-delay: -.4s; }
+  .swallow:nth-child(2) { left: 39%; top: 24px; width: 19%; animation-delay: -.2s; }
+  .swallow:nth-child(3) { left: 75%; top: 8px; width: 15%; animation-delay: -.4s; }
   .mist-control {
     position: absolute; z-index: 3; right: 12px; bottom: 8px;
-    display: flex; align-items: center; gap: 4px; padding: 3px 7px;
-    background: #fbf8efe6; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; color: var(--pine); cursor: pointer;
+    display: flex; align-items: center; gap: 4px; padding: 7px 11px;
+    background: var(--pine); border: 1px solid #f9f6ee80; border-radius: 4px; font-size: 13px; color: var(--panel); cursor: pointer;
   }
   .mist-control[hidden] { display: none; }
   .hero:not([data-motion="playing"])::after,
   .hero:not([data-motion="playing"]) :is(.moving-landscape, .ink-flock, .swallow) { animation-play-state: paused; }
   @keyframes mountain-flight {
-    0% { opacity: 0; transform: translate(-5vw, 10px); }
-    10%, 86% { opacity: .87; }
-    50% { transform: translate(10vw, -16px); }
-    100% { opacity: 0; transform: translate(25vw, -4px); }
+    0% { opacity: 0; transform: translate(-10vw, 15px); }
+    10%, 82% { opacity: 1; }
+    50% { transform: translate(17vw, -21px); }
+    100% { opacity: 0; transform: translate(44vw, 0); }
   }
   @keyframes wingbeat {
     from { transform: rotate(-6deg) scaleY(.55); }
     to { transform: rotate(3deg) scaleY(1.07); }
   }
   @keyframes valley-mist {
-    from { opacity: .32; transform: translate(-16%, 4%); }
-    to { opacity: 1; transform: translate(12%, -4%); }
+    from { opacity: .45; transform: translate(-23%, 6%); }
+    to { opacity: 1; transform: translate(17%, -5%); }
   }
 }
 @media screen and (prefers-reduced-motion: no-preference) {
