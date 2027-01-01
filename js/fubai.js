@@ -1,5 +1,24 @@
 'use strict';
 
+const landscape = document.querySelector('.hero');
+if (landscape) {
+  const control = landscape.querySelector('.mist-control');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  function setMotion(playing) {
+    landscape.dataset.motion = playing ? 'playing' : 'paused';
+    control.textContent = playing ? 'Ⅱ  暂停山景' : '▷  播放山景';
+  }
+  setMotion(!reduced.matches);
+  control.hidden = false;
+  control.addEventListener('click', () => setMotion(landscape.dataset.motion !== 'playing'));
+  reduced.addEventListener('change', () => setMotion(!reduced.matches));
+}
+
+for (const avatar of document.querySelectorAll('.friend-avatar img')) {
+  avatar.addEventListener('error', () => avatar.hidden = true);
+  if (avatar.complete && !avatar.naturalWidth) avatar.hidden = true;
+}
+
 const searchDialog = document.querySelector('[data-search-dialog]');
 const searchInput = searchDialog.querySelector('input');
 const searchResults = searchDialog.querySelector('.search-results');

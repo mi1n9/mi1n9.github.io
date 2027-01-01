@@ -246,10 +246,19 @@ img { display: block; max-width: 100%; height: auto; }
 .article-neighbors a:hover { border-color: var(--pine); }
 .article-neighbors span { color: var(--muted); font-size: 13px; }
 .article-neighbors strong { font-family: var(--serif); font-weight: 700; }
-.friends-content #links .link-navigation { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.friends-content #links .link-navigation::after { display: none; }
-.friends-content #links .link-navigation .card { width: auto; max-width: none; margin: 0; float: none; background: var(--panel); border: 1px solid var(--line); }
-.friends-content #links .link-navigation .card:hover { background: #ebece1; }
+.friend-group + .friend-group { margin-top: 36px; }
+.friend-group h2 { display: flex; align-items: center; gap: 12px; margin: 0 0 14px; font: 700 26px/1.4 var(--serif); }
+.friend-group h2::before { content: ""; height: 20px; width: 3px; background: var(--seal); }
+.friend-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.friend-card { height: 100%; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 13px; align-items: center; padding: 16px; border: 1px solid var(--line); border-radius: 5px; background: var(--panel); }
+.friend-card:is(:hover, :focus-visible) { border-color: #97a08b; background: #f0f1e7; }
+.friend-avatar { display: grid; position: relative; place-items: center; height: 48px; overflow: hidden; border-radius: 5px; background: #e8e9db; font: 700 23px var(--serif); color: var(--pine); }
+.friend-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.friend-avatar img[hidden] { display: none; }
+.friend-copy { display: grid; gap: 3px; overflow-wrap: anywhere; }
+.friend-copy strong { color: var(--pine); font: 700 19px/1.4 var(--serif); }
+.friend-copy span { color: var(--muted); font-size: 13px; }
+.friend-arrow { color: var(--seal); }
 
 .site-footer { border-top: 1px solid var(--line); background: #f3efe5; color: var(--muted); }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 15px; padding-block: 23px; font-size: 13px; }
@@ -320,7 +329,7 @@ dialog::backdrop { background: #222e26a6; }
   .article-header { padding-bottom: 17px; }
   .article-grid { padding-top: 16px; gap: 17px; }
   .article-content { font-size: 15px; }
-  .article-neighbors, .friends-content #links .link-navigation { grid-template-columns: minmax(0, 1fr); }
+  .article-neighbors, .friend-grid { grid-template-columns: minmax(0, 1fr); }
   .footer-inner { padding-block: 15px; }
   .footer-brand { order: -1; padding-block: 0; width: 100%; }
 }
@@ -346,9 +355,18 @@ dialog::backdrop { background: #222e26a6; }
 
 .ink-flock, .mist-control { display: none; }
 
-@media screen and (prefers-reduced-motion: no-preference) {
+@media screen {
   .hero { isolation: isolate; overflow: hidden; }
-  .hero-inner { position: relative; z-index: 1; }
+  .hero::before { z-index: 1; pointer-events: none; }
+  .hero-inner { position: relative; z-index: 2; }
+  .moving-landscape {
+    position: absolute; inset: -3%; background: inherit; pointer-events: none;
+    animation: mountain-pan 12s ease-in-out -3s infinite alternate;
+  }
+  @keyframes mountain-pan {
+    from { transform: translateX(-1%) scale(1); }
+    to { transform: translateX(1.5%) scale(1.09); }
+  }
   .hero::after {
     content: "";
     position: absolute;
@@ -358,36 +376,37 @@ dialog::backdrop { background: #222e26a6; }
       radial-gradient(ellipse 46% 10% at 69% 64%, #fffcf0cf, transparent),
       radial-gradient(ellipse 32% 9% at 42% 71%, #f2efe3bf, transparent),
       radial-gradient(ellipse 36% 7% at 83% 47%, #fffbefb0, transparent);
-    animation: valley-mist 10s ease-in-out -4s infinite alternate;
+    animation: valley-mist 6s ease-in-out -2s infinite alternate;
   }
   .ink-flock {
     position: absolute;
     display: block;
     left: 53%;
-    top: 29%;
-    width: clamp(70px, 8vw, 125px);
+    top: 18%;
+    z-index: 1;
+    width: clamp(105px, 12vw, 205px);
     height: 35px;
     pointer-events: none;
-    animation: mountain-flight 19s linear -5s infinite;
+    animation: mountain-flight 9s linear -2s infinite;
   }
   .swallow {
     position: absolute;
     width: 22%;
-    height: 12px;
+    height: clamp(14px, 1.25vw, 22px);
     background: #364438;
-    clip-path: polygon(0 12%, 22% 21%, 48% 57%, 65% 20%, 100% 0, 72% 39%, 50% 85%, 37% 60%, 16% 31%);
+    clip-path: polygon(0 12%, 22% 21%, 48% 57%, 65% 20%, 100% 0, 72% 45%, 56% 67%, 46% 98%, 45% 76%, 34% 62%, 16% 35%);
     animation: wingbeat 1.25s ease-in-out infinite alternate;
   }
-  .swallow:nth-child(2) { left: 39%; top: 17px; width: 17%; height: 9px; animation-delay: -.8s; }
-  .swallow:nth-child(3) { left: 75%; top: 5px; width: 14%; height: 7px; animation-delay: -.4s; }
+  .swallow:nth-child(2) { left: 39%; top: 17px; width: 17%; animation-delay: -.8s; }
+  .swallow:nth-child(3) { left: 75%; top: 5px; width: 14%; animation-delay: -.4s; }
   .mist-control {
-    position: absolute; z-index: 2; right: 12px; bottom: 8px;
+    position: absolute; z-index: 3; right: 12px; bottom: 8px;
     display: flex; align-items: center; gap: 4px; padding: 3px 7px;
-    background: #fbf8efdb; border-radius: 3px; font-size: 12px; color: var(--pine); cursor: pointer;
+    background: #fbf8efe6; border: 1px solid var(--line); border-radius: 4px; font-size: 12px; color: var(--pine); cursor: pointer;
   }
-  .mist-control input { accent-color: var(--pine); }
-  .hero:has(.mist-control input:checked)::after,
-  .hero:has(.mist-control input:checked) :is(.ink-flock, .swallow) { animation-play-state: paused; }
+  .mist-control[hidden] { display: none; }
+  .hero:not([data-motion="playing"])::after,
+  .hero:not([data-motion="playing"]) :is(.moving-landscape, .ink-flock, .swallow) { animation-play-state: paused; }
   @keyframes mountain-flight {
     0% { opacity: 0; transform: translate(-5vw, 10px); }
     10%, 86% { opacity: .87; }
@@ -398,6 +417,12 @@ dialog::backdrop { background: #222e26a6; }
     from { transform: rotate(-6deg) scaleY(.55); }
     to { transform: rotate(3deg) scaleY(1.07); }
   }
+  @keyframes valley-mist {
+    from { opacity: .32; transform: translate(-16%, 4%); }
+    to { opacity: 1; transform: translate(12%, -4%); }
+  }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
   .hero h1, .hero p, .hero-link, .post-preview.in-view, .aside-panel.in-view {
     animation: ink-arrive 620ms cubic-bezier(.2,.7,.2,1) backwards;
   }
@@ -410,9 +435,5 @@ dialog::backdrop { background: #222e26a6; }
   @keyframes ink-arrive {
     from { opacity: .35; transform: translateY(9px); }
     to { opacity: 1; transform: translateY(0); }
-  }
-  @keyframes valley-mist {
-    from { opacity: .42; transform: translate(-9%, 2%); }
-    to { opacity: .94; transform: translate(7%, -2%); }
   }
 }
