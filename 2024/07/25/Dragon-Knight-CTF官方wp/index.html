@@ -1,385 +1,210 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width">
-<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 6.3.0">
-
-  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon-next.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.ico">
-  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon16.ico">
-  <link rel="mask-icon" href="/images/logo.svg" color="#222">
-
-<link rel="stylesheet" href="/css/main.css">
-
-
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha256-yIDrPSXHZdOZhAqiBP7CKzIwMQmRCJ8UeB8Jo17YC4o=" crossorigin="anonymous">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
-
-<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Mist","darkmode":false,"version":"8.19.1","exturl":false,"sidebar":{"position":"left","display":"post","padding":18,"offset":12},"copycode":{"enable":false,"style":null},"fold":{"enable":false,"height":500},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":null,"storage":true,"lazyload":false,"nav":null},"stickytabs":false,"motion":{"enable":true,"async":false,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"prism":false,"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.xml","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js"></script>
-
-    <meta name="description" content="wwwww 题目复现网站https:&#x2F;&#x2F;www.qsnctf.com&#x2F;#&#x2F;main&#x2F;driving-range">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f6ee">
+  
+  <title>Dragon Knight CTF官方wp · 浮白载笔</title>
+  <meta name="description" content="wwwww 题目复现网站https:&#x2F;&#x2F;www.qsnctf.com&#x2F;#&#x2F;main&#x2F;driving-range">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Dragon Knight CTF官方wp">
-<meta property="og:url" content="http://example.com/2024/07/25/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/index.html">
+<meta property="og:url" content="https://mi1n9.github.io/2024/07/25/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/index.html">
 <meta property="og:site_name" content="浮白载笔">
 <meta property="og:description" content="wwwww 题目复现网站https:&#x2F;&#x2F;www.qsnctf.com&#x2F;#&#x2F;main&#x2F;driving-range">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406273-9536b7c5-8b55-4019-9978-d00499a33b71.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406274-de4f17a8-f412-49f6-a249-f548b2c6bb8b.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406255-f65f2b4b-281a-449c-ac59-c66b16f25af5.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406399-5b3ea739-e448-4211-bfe2-b5523fad77d9.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406403-87ad26c6-0884-45f6-8722-942d9abba452.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406470-abe52da0-c2f3-4db8-abdf-e36e768c4f6c.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406471-21b52f9d-749e-48de-8ae1-ac3c3cc75fb0.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406498-0d7109f8-c3e5-45c3-8af9-4c98253c6c88.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406635-0c9fbe2f-f353-4cbc-b1a7-f4bb9f360879.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406646-6c8af5ee-e86d-449c-bc55-69d319fe348b.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406737-a63247ac-3d4f-49a7-ad9a-7b21861645d0.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406723-90b5d446-aaef-49e0-b29c-4441bd1c6d80.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406750-a74efacc-25bf-4ef1-a2f4-620094e9b7b3.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406841-a1f8da3c-a231-414d-b931-cdd131f018a7.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406891-14b215e2-e8cc-4e98-812a-80741c73e077.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406956-e7a82203-cc58-402e-bf31-821ebf3c40f8.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406954-7ee6c6f6-7de3-469e-9940-0b8ded27c378.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733407014-5ea2817a-676a-47a9-a378-e0b20b13ba9b.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733407048-04d781f8-76c2-49e4-b049-6357273b0fe4.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733407077-f96ecae1-9eff-4af2-8022-03518485eab6.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733407155-4164de0c-7c3f-474d-b664-5cc1511cd327.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733407189-da32a146-59fa-47f5-ad91-415ad02742b1.svg">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733437877-846c498c-082e-4e7a-97f4-5d305ccbd96a.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733438467-1a0b4f13-6647-4ab5-94a8-7b7ba3f6c25a.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733438026-6ba36561-77eb-4a03-a6cd-7292ca3f58ce.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733437939-50ac061e-f260-4e38-890d-06c9039332e5.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733439233-23bd9a14-b1a3-4db1-ae7f-1335e5c1ea50.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733438338-f3281bed-4e37-491b-917f-93b3d45a9110.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733438603-848470a1-3acf-4b72-b15b-7bfad6500758.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733438447-3cc1712f-868b-48bb-b7ef-4624b949f95f.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733438874-c3f33b6b-91b9-441b-988b-fe70778901c8.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733822273-30695272-9d90-4519-b4ae-b3ab09858191.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733822268-c1a18a92-fcc6-4185-bd02-6bf995437065.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733822488-d9615fb7-f1bf-49a1-9907-8688482c07bb.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733822326-61cd8a74-2de9-4855-8cbd-87116c4ff883.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733822274-764379f7-de53-4a02-9bbc-0339cc78f752.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733828856-dd977d3e-329b-4748-adea-648e1ca77d81.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733828863-fffea6a3-e0ed-4f7f-bd78-ba319fdb93b0.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733828840-9379adb2-bb79-47ec-8e66-6b0b6186244b.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733828855-22c55bc8-7fc2-4b83-8efb-7c1c9f6b986d.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733828869-884a2f60-9285-4f64-90a8-423fd0e572e7.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733829975-153319f8-74d5-4986-8a9e-8f768ac45af7.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733829989-1a9f71ea-f342-424a-af46-2cb10c1d5fee.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733829985-4afa9be0-9bb4-4cb8-9f55-5dd9c717c765.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733829987-92034861-23bc-47d2-9e95-b4f30fa85fbe.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733829973-15def95e-8069-44cd-91a5-819ab44df3c5.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733832192-cef5fe2c-e686-4d46-b327-e5d7a3c01b20.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733832265-37061b1b-0f12-4caf-8153-cba463e120d5.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733832191-1cc0fbe0-3f81-4909-a497-5295e5abc4db.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733832182-3eb75a93-c094-4099-be25-76c4f9d44050.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733832201-20c08a69-26d7-4428-95f8-6a320ed5339b.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733834495-e9f6427f-ca83-4dc5-9162-da08a490e772.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733834450-c2ef6d71-3686-447f-ab49-66e8d87bac19.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733834514-bfee2ec3-61aa-4829-9c9b-096656970bac.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733834889-d2f79779-6dec-408a-b3e4-58c0465f6c83.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733834462-d9ba01d4-e5b5-4a90-b31e-000384060a74.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733836932-af846bc4-b9c5-464a-a148-496084c1a310.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733836945-9a11b118-f1c4-4e1c-b6d1-885c1daaa5e0.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733836939-ca86b753-0f9a-4528-bbf7-8cf0925cd6df.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733837016-3584b698-44ce-424f-8b3e-6af0c1623fe0.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733836937-e47c82bb-164e-45ff-8475-097e53da8e50.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733839814-5886117d-4491-47c3-b303-eb86cd60ed66.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733839735-3a287912-d13b-4268-9a0e-70dc549aa744.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733839780-6b013b3d-5c54-4149-b476-42de35c957f2.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733839931-34cd7cb6-1557-4b4b-ad87-7864c394fc2c.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733839790-1b827b85-7947-4ef6-b9e8-bf9b8a581740.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733842830-f058a447-e0ad-4b7e-ab3b-a377ec6a1906.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733842836-429b8bc4-a1db-49ed-a4b0-0624bb5484c1.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733842848-4e225642-e33f-42da-93b2-42467c0b4695.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733842769-0af381ce-caa5-4a00-9036-a64f03dd8be4.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733843030-7079f43d-9a10-4165-b4a0-7440229558e9.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733846267-24cbc91c-948e-46f2-8ffe-b46052c8f318.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733846249-dbabc519-833c-4a95-9e5c-57f972e6cb78.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733846201-7ad18d4b-69f0-4976-a8e5-453b1064ed89.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733845979-34b7ee52-d334-451f-9c91-d015286b8420.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733845866-2b5f70db-af2b-4237-afb6-d5dcdccc79d2.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733849037-6bb544c8-5d1a-4d39-88c0-414519545eee.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733849058-1fdd0f51-2a38-43cb-be1d-412e6bdec991.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733849187-8ac035cc-8034-459e-99ed-3d47a0716c51.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733849240-58e21dca-bfb7-4ba0-ab07-2565a0ed05cc.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733849047-f560baea-fb80-4e9b-af9a-474d4e60fce4.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733852794-5ba82270-ab06-4fcb-a964-26a6454ee382.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733852939-8c6a76cc-4fa8-4642-b248-54554c27ede5.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733852817-f2adebc3-cd13-42a6-9e0f-2038ce8cdbc6.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733853125-6edf951b-838f-4ae1-867c-906653ff1634.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733852921-f2ede4a7-c5b0-4bfe-8e28-2943c3243cd8.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733584012-c7e133bd-e865-4858-ae76-2aba66ec04a2.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733584093-0b6ac491-1029-4687-b30c-e06f50dd4e5a.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733584032-e8cd63f6-9efa-4741-90b1-11f529b4bc07.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733584034-ad2e4134-3503-48e4-bfbc-a6fd9f889b5f.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733584066-afa3596c-fdf3-4f13-9be8-485c0849a56b.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733585432-318cc460-962a-44fb-ad77-dd5e435e87f4.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733585633-4c3a0f1c-8ada-4c25-8e37-4737a6b81e63.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733585426-31f8ae0e-a970-4c81-a01e-10b77c9cb924.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733585498-0ac4c61c-95fc-4261-9092-89318d3093ad.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733585432-f7e1fec7-43b4-469c-823c-ae03911f2eba.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733586832-e4e22c97-4cb5-4cc7-adb2-f979ffe76f30.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733586902-d01bf7ee-f47a-415e-aa3e-476a4556aff2.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733586891-1694f1e6-4e5c-475d-ab0c-aae5c816d0e9.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733587343-a65ead61-ddec-4ad5-bd8a-f88fac053e90.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733586852-dcc25ba1-6f6b-4a4c-9f26-f1835ff19d11.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733587761-dbcd0921-8994-404a-bc5c-155225fd8395.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733588067-72974b46-45bf-4f14-973c-21960899ea55.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733587701-4fc5a648-0a08-4f66-9620-c8e834299670.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733587769-3b40a60b-5a32-44d6-b4a2-6a03d8f2939f.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733587775-20abb7db-bc66-45fe-8caf-d29cc8abd5a6.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733588856-dfe92376-4810-43d0-8f6f-8d36d7b2d786.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733588865-c5c7a735-aa2d-40b0-b0d9-db647e93a1c2.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733588795-61b58113-b4ce-43c2-a591-7083933985fe.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733588797-653cb50b-5944-4200-bc12-106667b15486.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733589123-26e938e8-844c-4a97-b678-79072e2ffd0b.png">
-<meta property="og:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733591050-fbd33c86-b2f2-430f-89fe-5707add8aeca.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406273-9536b7c5-8b55-4019-9978-d00499a33b71.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406274-de4f17a8-f412-49f6-a249-f548b2c6bb8b.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406255-f65f2b4b-281a-449c-ac59-c66b16f25af5.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406399-5b3ea739-e448-4211-bfe2-b5523fad77d9.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406403-87ad26c6-0884-45f6-8722-942d9abba452.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406470-abe52da0-c2f3-4db8-abdf-e36e768c4f6c.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406471-21b52f9d-749e-48de-8ae1-ac3c3cc75fb0.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406498-0d7109f8-c3e5-45c3-8af9-4c98253c6c88.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406635-0c9fbe2f-f353-4cbc-b1a7-f4bb9f360879.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406646-6c8af5ee-e86d-449c-bc55-69d319fe348b.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406737-a63247ac-3d4f-49a7-ad9a-7b21861645d0.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406723-90b5d446-aaef-49e0-b29c-4441bd1c6d80.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406750-a74efacc-25bf-4ef1-a2f4-620094e9b7b3.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406841-a1f8da3c-a231-414d-b931-cdd131f018a7.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406891-14b215e2-e8cc-4e98-812a-80741c73e077.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406956-e7a82203-cc58-402e-bf31-821ebf3c40f8.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406954-7ee6c6f6-7de3-469e-9940-0b8ded27c378.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733407014-5ea2817a-676a-47a9-a378-e0b20b13ba9b.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733407048-04d781f8-76c2-49e4-b049-6357273b0fe4.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733407077-f96ecae1-9eff-4af2-8022-03518485eab6.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733407155-4164de0c-7c3f-474d-b664-5cc1511cd327.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733407189-da32a146-59fa-47f5-ad91-415ad02742b1.svg">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733437877-846c498c-082e-4e7a-97f4-5d305ccbd96a.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733438467-1a0b4f13-6647-4ab5-94a8-7b7ba3f6c25a.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733438026-6ba36561-77eb-4a03-a6cd-7292ca3f58ce.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733437939-50ac061e-f260-4e38-890d-06c9039332e5.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733439233-23bd9a14-b1a3-4db1-ae7f-1335e5c1ea50.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733438338-f3281bed-4e37-491b-917f-93b3d45a9110.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733438603-848470a1-3acf-4b72-b15b-7bfad6500758.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733438447-3cc1712f-868b-48bb-b7ef-4624b949f95f.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733438874-c3f33b6b-91b9-441b-988b-fe70778901c8.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733822273-30695272-9d90-4519-b4ae-b3ab09858191.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733822268-c1a18a92-fcc6-4185-bd02-6bf995437065.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733822488-d9615fb7-f1bf-49a1-9907-8688482c07bb.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733822326-61cd8a74-2de9-4855-8cbd-87116c4ff883.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733822274-764379f7-de53-4a02-9bbc-0339cc78f752.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733828856-dd977d3e-329b-4748-adea-648e1ca77d81.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733828863-fffea6a3-e0ed-4f7f-bd78-ba319fdb93b0.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733828840-9379adb2-bb79-47ec-8e66-6b0b6186244b.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733828855-22c55bc8-7fc2-4b83-8efb-7c1c9f6b986d.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733828869-884a2f60-9285-4f64-90a8-423fd0e572e7.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733829975-153319f8-74d5-4986-8a9e-8f768ac45af7.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733829989-1a9f71ea-f342-424a-af46-2cb10c1d5fee.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733829985-4afa9be0-9bb4-4cb8-9f55-5dd9c717c765.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733829987-92034861-23bc-47d2-9e95-b4f30fa85fbe.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733829973-15def95e-8069-44cd-91a5-819ab44df3c5.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733832192-cef5fe2c-e686-4d46-b327-e5d7a3c01b20.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733832265-37061b1b-0f12-4caf-8153-cba463e120d5.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733832191-1cc0fbe0-3f81-4909-a497-5295e5abc4db.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733832182-3eb75a93-c094-4099-be25-76c4f9d44050.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733832201-20c08a69-26d7-4428-95f8-6a320ed5339b.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733834495-e9f6427f-ca83-4dc5-9162-da08a490e772.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733834450-c2ef6d71-3686-447f-ab49-66e8d87bac19.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733834514-bfee2ec3-61aa-4829-9c9b-096656970bac.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733834889-d2f79779-6dec-408a-b3e4-58c0465f6c83.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733834462-d9ba01d4-e5b5-4a90-b31e-000384060a74.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733836932-af846bc4-b9c5-464a-a148-496084c1a310.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733836945-9a11b118-f1c4-4e1c-b6d1-885c1daaa5e0.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733836939-ca86b753-0f9a-4528-bbf7-8cf0925cd6df.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733837016-3584b698-44ce-424f-8b3e-6af0c1623fe0.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733836937-e47c82bb-164e-45ff-8475-097e53da8e50.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733839814-5886117d-4491-47c3-b303-eb86cd60ed66.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733839735-3a287912-d13b-4268-9a0e-70dc549aa744.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733839780-6b013b3d-5c54-4149-b476-42de35c957f2.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733839931-34cd7cb6-1557-4b4b-ad87-7864c394fc2c.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733839790-1b827b85-7947-4ef6-b9e8-bf9b8a581740.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733842830-f058a447-e0ad-4b7e-ab3b-a377ec6a1906.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733842836-429b8bc4-a1db-49ed-a4b0-0624bb5484c1.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733842848-4e225642-e33f-42da-93b2-42467c0b4695.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733842769-0af381ce-caa5-4a00-9036-a64f03dd8be4.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733843030-7079f43d-9a10-4165-b4a0-7440229558e9.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733846267-24cbc91c-948e-46f2-8ffe-b46052c8f318.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733846249-dbabc519-833c-4a95-9e5c-57f972e6cb78.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733846201-7ad18d4b-69f0-4976-a8e5-453b1064ed89.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733845979-34b7ee52-d334-451f-9c91-d015286b8420.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733845866-2b5f70db-af2b-4237-afb6-d5dcdccc79d2.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733849037-6bb544c8-5d1a-4d39-88c0-414519545eee.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733849058-1fdd0f51-2a38-43cb-be1d-412e6bdec991.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733849187-8ac035cc-8034-459e-99ed-3d47a0716c51.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733849240-58e21dca-bfb7-4ba0-ab07-2565a0ed05cc.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733849047-f560baea-fb80-4e9b-af9a-474d4e60fce4.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733852794-5ba82270-ab06-4fcb-a964-26a6454ee382.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733852939-8c6a76cc-4fa8-4642-b248-54554c27ede5.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733852817-f2adebc3-cd13-42a6-9e0f-2038ce8cdbc6.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733853125-6edf951b-838f-4ae1-867c-906653ff1634.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733852921-f2ede4a7-c5b0-4bfe-8e28-2943c3243cd8.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733584012-c7e133bd-e865-4858-ae76-2aba66ec04a2.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733584093-0b6ac491-1029-4687-b30c-e06f50dd4e5a.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733584032-e8cd63f6-9efa-4741-90b1-11f529b4bc07.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733584034-ad2e4134-3503-48e4-bfbc-a6fd9f889b5f.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733584066-afa3596c-fdf3-4f13-9be8-485c0849a56b.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733585432-318cc460-962a-44fb-ad77-dd5e435e87f4.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733585633-4c3a0f1c-8ada-4c25-8e37-4737a6b81e63.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733585426-31f8ae0e-a970-4c81-a01e-10b77c9cb924.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733585498-0ac4c61c-95fc-4261-9092-89318d3093ad.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733585432-f7e1fec7-43b4-469c-823c-ae03911f2eba.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733586832-e4e22c97-4cb5-4cc7-adb2-f979ffe76f30.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733586902-d01bf7ee-f47a-415e-aa3e-476a4556aff2.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733586891-1694f1e6-4e5c-475d-ab0c-aae5c816d0e9.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733587343-a65ead61-ddec-4ad5-bd8a-f88fac053e90.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733586852-dcc25ba1-6f6b-4a4c-9f26-f1835ff19d11.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733587761-dbcd0921-8994-404a-bc5c-155225fd8395.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733588067-72974b46-45bf-4f14-973c-21960899ea55.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733587701-4fc5a648-0a08-4f66-9620-c8e834299670.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733587769-3b40a60b-5a32-44d6-b4a2-6a03d8f2939f.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733587775-20abb7db-bc66-45fe-8caf-d29cc8abd5a6.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733588856-dfe92376-4810-43d0-8f6f-8d36d7b2d786.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733588865-c5c7a735-aa2d-40b0-b0d9-db647e93a1c2.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733588795-61b58113-b4ce-43c2-a591-7083933985fe.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733588797-653cb50b-5944-4200-bc12-106667b15486.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733589123-26e938e8-844c-4a97-b678-79072e2ffd0b.png">
+<meta property="og:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733591050-fbd33c86-b2f2-430f-89fe-5707add8aeca.png">
 <meta property="article:published_time" content="2024-07-25T12:21:39.000Z">
 <meta property="article:modified_time" content="2024-10-30T11:12:04.110Z">
 <meta property="article:author" content="mi1n9">
 <meta property="article:tag" content="wp">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406273-9536b7c5-8b55-4019-9978-d00499a33b71.svg">
-
-
-<link rel="canonical" href="http://example.com/2024/07/25/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/">
-
-
-
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://example.com/2024/07/25/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/","path":"2024/07/25/Dragon-Knight-CTF官方wp/","title":"Dragon Knight CTF官方wp"}</script>
-
-<script class="next-config" data-name="calendar" type="application/json">""</script>
-<title>Dragon Knight CTF官方wp | 浮白载笔</title>
+<meta name="twitter:image" content="https://mi1n9.github.io/pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733406273-9536b7c5-8b55-4019-9978-d00499a33b71.svg">
+  <link rel="canonical" href="https://mi1n9.github.io/2024/07/25/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/">
+  <link rel="icon" href="/images/fubai-seal.png" type="image/png">
+  <link rel="stylesheet" href="/css/fubai.css">
   
-
-  <script src="/js/third-party/analytics/baidu-analytics.js"></script>
-  <script async src="https://hm.baidu.com/hm.js?841f86b735a025664beab6e082daa3d3"></script>
-
-
-
-
-
-
-
-  <noscript>
-    <link rel="stylesheet" href="/css/noscript.css">
-  </noscript>
-</head>
-
-<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
-  <div class="headband"></div>
-
-  <main class="main">
-    <div class="column">
-      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
-  <div class="site-nav-toggle">
-    <div class="toggle" aria-label="切换导航栏" role="button">
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-        <span class="toggle-line"></span>
-    </div>
-  </div>
-
-  <div class="site-meta">
-
-    <a href="/" class="brand" rel="start">
-      <i class="logo-line"></i>
-      <p class="site-title">浮白载笔</p>
-      <i class="logo-line"></i>
-    </a>
-      <p class="site-subtitle" itemprop="description">苍山负雪，明烛天南</p>
-  </div>
-
-  <div class="site-nav-right">
-    <div class="toggle popup-trigger" aria-label="搜索" role="button">
-        <i class="fa fa-search fa-fw fa-lg"></i>
-    </div>
-  </div>
-</div>
-
-
-
-<nav class="site-nav">
-  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-about"><a href="/about/" rel="section"><i class="fa fa-user fa-fw"></i>关于</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-links"><a href="/links/" rel="section"><i class="fa fa-link fa-fw"></i>links</a></li>
-      <li class="menu-item menu-item-search">
-        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
-        </a>
-      </li>
-  </ul>
-</nav>
-
-
-
-  <div class="search-pop-overlay">
-    <div class="popup search-popup"><div class="search-header">
-  <span class="search-icon">
-    <i class="fa fa-search"></i>
-  </span>
-  <div class="search-input-container">
-    <input autocomplete="off" autocapitalize="off" maxlength="80"
-           placeholder="搜索..." spellcheck="false"
-           type="search" class="search-input">
-  </div>
-  <span class="popup-btn-close" role="button">
-    <i class="fa fa-times-circle"></i>
-  </span>
-</div>
-<div class="search-result-container no-result">
-  <div class="search-result-icon">
-    <i class="fa fa-spinner fa-pulse fa-5x"></i>
-  </div>
-</div>
-
-    </div>
-  </div>
-
-</header>
+  <script src="/js/fubai.js" defer></script>
+  
+    <script>
+      window.MathJax = {
+        tex: { inlineMath: { '[+]': [['$', '$']] }, tags: 'ams' },
+        options: { ignoreHtmlClass: 'math-ignore', processHtmlClass: 'math-content' }
+      };
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous" defer></script>
+  
+<meta name="generator" content="Hexo 6.3.0"></head>
+<body id="top" class="math-ignore">
+  <a class="skip-link" href="#main">跳至内容</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="wordmark" href="/">
+        <span class="seal" aria-hidden="true">浮白</span>
+        <span>浮白载笔</span>
+      </a>
+      <nav class="site-nav" aria-label="主导航">
         
-  
-  <aside class="sidebar">
+          
+          <a href="/">首页</a>
+        
+          
+          <a href="/archives/">归档</a>
+        
+          
+          <a href="/tags/">标签</a>
+        
+          
+          <a href="/links/">友链</a>
+        
+          
+          <a href="/about/">关于</a>
+        
+      </nav>
+      <button class="search-toggle" type="button" data-search-open aria-label="搜索文章">
+        <span class="search-icon" aria-hidden="true"></span><span class="search-label">搜索</span>
+      </button>
+    </div>
+  </header>
 
-    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
-      <ul class="sidebar-nav">
-        <li class="sidebar-nav-toc">
-          文章目录
-        </li>
-        <li class="sidebar-nav-overview">
-          站点概览
-        </li>
+  <main id="main">
+<div class="reading-progress" aria-hidden="true"></div>
+<div class="shell article-shell">
+  <header class="article-header">
+    <a class="text-link back-link" href="/archives/"><span aria-hidden="true">←</span> 文章归档</a>
+    <h1>Dragon Knight CTF官方wp</h1>
+    <div class="post-meta">
+      <time datetime="2024-07-25T12:21:39.000Z">2024.07.25</time>
+      <span>mi1n9</span>
+      <span>46 分钟阅读</span>
+    </div>
+    
+      <ul class="terms article-tags">
+        <li><a href="/tags/wp/">wp</a></li>
       </ul>
-
-      <div class="sidebar-panel-container">
-        <!--noindex-->
-        <div class="post-toc-wrap sidebar-panel">
-            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-1"><a class="nav-link" href="#%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0%E7%BD%91%E7%AB%99"><span class="nav-number">1.</span> <span class="nav-text">题目复现网站</span></a><ol class="nav-child"><li class="nav-item nav-level-2"><a class="nav-link" href="#Crypto"><span class="nav-number">1.1.</span> <span class="nav-text">Crypto</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AD%BE%E5%88%B0"><span class="nav-number">1.1.1.</span> <span class="nav-text">签到</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Matrix-revenge"><span class="nav-number">1.1.2.</span> <span class="nav-text">Matrix_revenge</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#EzDES"><span class="nav-number">1.1.3.</span> <span class="nav-text">EzDES</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#MidRSA"><span class="nav-number">1.1.4.</span> <span class="nav-text">MidRSA</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#part1"><span class="nav-number">1.1.4.1.</span> <span class="nav-text">part1</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#part2"><span class="nav-number">1.1.4.2.</span> <span class="nav-text">part2</span></a></li></ol></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Myencrypt"><span class="nav-number">1.1.5.</span> <span class="nav-text">Myencrypt</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%B1%82%E8%A7%A3P"><span class="nav-number">1.1.5.1.</span> <span class="nav-text">求解P</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E6%B1%82%E8%A7%A3flag"><span class="nav-number">1.1.5.2.</span> <span class="nav-text">求解flag</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#PWN"><span class="nav-number">1.2.</span> <span class="nav-text">PWN</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#ez-quiz"><span class="nav-number">1.2.0.1.</span> <span class="nav-text">ez_quiz</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#stack"><span class="nav-number">1.2.0.2.</span> <span class="nav-text">stack</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#Canary"><span class="nav-number">1.2.0.3.</span> <span class="nav-text">**Canary **</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#seccomp"><span class="nav-number">1.2.0.4.</span> <span class="nav-text">seccomp</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Resverse"><span class="nav-number">1.3.</span> <span class="nav-text">Resverse</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#elec-go"><span class="nav-number">1.3.1.</span> <span class="nav-text">elec_go</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#flower-tea"><span class="nav-number">1.3.2.</span> <span class="nav-text">flower_tea</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Debug"><span class="nav-number">1.3.3.</span> <span class="nav-text">Debug</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E4%B8%80%E8%B5%B7%E5%81%9A%E6%9D%AF%E4%B8%8B%E5%8D%88%E8%8C%B6%E5%90%A7"><span class="nav-number">1.3.4.</span> <span class="nav-text">一起做杯下午茶吧</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%A2%98%E7%9B%AE%E8%80%83%E7%82%B9"><span class="nav-number">1.3.4.1.</span> <span class="nav-text">题目考点</span></a></li><li class="nav-item nav-level-4"><a class="nav-link" href="#%E9%A2%98%E8%A7%A3"><span class="nav-number">1.3.4.2.</span> <span class="nav-text">题解</span></a><ol class="nav-child"><li class="nav-item nav-level-5"><a class="nav-link" href="#%E7%AC%AC%E4%B8%80%E5%85%B3"><span class="nav-number">1.3.4.2.1.</span> <span class="nav-text">第一关</span></a></li><li class="nav-item nav-level-5"><a class="nav-link" href="#%E7%AC%AC%E4%BA%8C%E5%85%B3"><span class="nav-number">1.3.4.2.2.</span> <span class="nav-text">第二关</span></a></li></ol></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Web"><span class="nav-number">1.4.</span> <span class="nav-text">Web</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A9%BF%E6%A2%AD%E9%9A%90%E8%97%8F%E7%9A%84%E5%AF%86%E9%92%A5"><span class="nav-number">1.4.1.</span> <span class="nav-text">穿梭隐藏的密钥</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#EzLogin"><span class="nav-number">1.4.2.</span> <span class="nav-text">EzLogin</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Ezsignin"><span class="nav-number">1.4.3.</span> <span class="nav-text">Ezsignin</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#MISC"><span class="nav-number">1.5.</span> <span class="nav-text">MISC</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%AD%BE%E5%88%B0-1"><span class="nav-number">1.5.1.</span> <span class="nav-text">签到</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%A5%9E%E7%A7%98%E7%9A%84%E6%96%87%E5%AD%97"><span class="nav-number">1.5.2.</span> <span class="nav-text">神秘的文字</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#DNA-5"><span class="nav-number">1.5.3.</span> <span class="nav-text">DNA-5</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#AgedSLATE"><span class="nav-number">1.5.4.</span> <span class="nav-text">AgedSLATE</span></a></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#Osint"><span class="nav-number">1.6.</span> <span class="nav-text">Osint</span></a></li></ol></li></ol></div>
-        </div>
-        <!--/noindex-->
-
-        <div class="site-overview-wrap sidebar-panel">
-          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
-    <img class="site-author-image" itemprop="image" alt="mi1n9"
-      src="https://q.qlogo.cn/headimg_dl?dst_uin=2605742754&spec=640&img_type=jpg">
-  <p class="site-author-name" itemprop="name">mi1n9</p>
-  <div class="site-description" itemprop="description">夜将寒色去，年共晓光新</div>
-</div>
-<div class="site-state-wrap animated">
-  <nav class="site-state">
-      <div class="site-state-item site-state-posts">
-        <a href="/archives/">
-          <span class="site-state-item-count">35</span>
-          <span class="site-state-item-name">日志</span>
-        </a>
-      </div>
-      <div class="site-state-item site-state-categories">
-          <a href="/categories/">
-        <span class="site-state-item-count">1</span>
-        <span class="site-state-item-name">分类</span></a>
-      </div>
-      <div class="site-state-item site-state-tags">
-          <a href="/tags/">
-        <span class="site-state-item-count">6</span>
-        <span class="site-state-item-name">标签</span></a>
-      </div>
-  </nav>
-</div>
-
-        </div>
-      </div>
-        <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width=330 height=86 src="//music.163.com/outchain/player?type=2&id=1403921843&auto=1&height=66"></iframe>
-    </div>
-
     
-  </aside>
-
-
-    </div>
-
-    <div class="main-inner post posts-expand">
-
-
-  
-
-
-<div class="post-block">
-  
-  
-
-  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2024/07/25/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/">
-
-    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
-      <meta itemprop="image" content="https://q.qlogo.cn/headimg_dl?dst_uin=2605742754&spec=640&img_type=jpg">
-      <meta itemprop="name" content="mi1n9">
-    </span>
-
-    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
-      <meta itemprop="name" content="浮白载笔">
-      <meta itemprop="description" content="夜将寒色去，年共晓光新">
-    </span>
-
-    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
-      <meta itemprop="name" content="Dragon Knight CTF官方wp | 浮白载笔">
-      <meta itemprop="description" content="">
-    </span>
-      <header class="post-header">
-        <h1 class="post-title" itemprop="name headline">
-          Dragon Knight CTF官方wp
-        </h1>
-
-        <div class="post-meta-container">
-          <div class="post-meta">
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar"></i>
-      </span>
-      <span class="post-meta-item-text">发表于</span>
-
-      <time title="创建时间：2024-07-25 20:21:39" itemprop="dateCreated datePublished" datetime="2024-07-25T20:21:39+08:00">2024-07-25</time>
-    </span>
-    <span class="post-meta-item">
-      <span class="post-meta-item-icon">
-        <i class="far fa-calendar-check"></i>
-      </span>
-      <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2024-10-30 19:12:04" itemprop="dateModified" datetime="2024-10-30T19:12:04+08:00">2024-10-30</time>
-    </span>
-
-  
-    <span class="post-meta-item" title="阅读次数" id="busuanzi_container_page_pv">
-      <span class="post-meta-item-icon">
-        <i class="far fa-eye"></i>
-      </span>
-      <span class="post-meta-item-text">阅读次数：</span>
-      <span id="busuanzi_value_page_pv"></span>
-    </span>
-    <span class="post-meta-break"></span>
-    <span class="post-meta-item" title="本文字数">
-      <span class="post-meta-item-icon">
-        <i class="far fa-file-word"></i>
-      </span>
-      <span class="post-meta-item-text">本文字数：</span>
-      <span>51k</span>
-    </span>
-    <span class="post-meta-item" title="阅读时长">
-      <span class="post-meta-item-icon">
-        <i class="far fa-clock"></i>
-      </span>
-      <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>1:33</span>
-    </span>
-</div>
-
-        </div>
-      </header>
-
+  </header>
+  <div class="article-grid has-contents">
     
+      <aside class="contents">
+        <details data-toc>
+          <summary>文章目录</summary>
+          <nav aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-1"><a class="toc-link" href="#%E9%A2%98%E7%9B%AE%E5%A4%8D%E7%8E%B0%E7%BD%91%E7%AB%99"><span class="toc-text">题目复现网站</span></a><ol class="toc-child"><li class="toc-item toc-level-2"><a class="toc-link" href="#Crypto"><span class="toc-text">Crypto</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AD%BE%E5%88%B0"><span class="toc-text">签到</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Matrix-revenge"><span class="toc-text">Matrix_revenge</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#EzDES"><span class="toc-text">EzDES</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#MidRSA"><span class="toc-text">MidRSA</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#part1"><span class="toc-text">part1</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#part2"><span class="toc-text">part2</span></a></li></ol></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Myencrypt"><span class="toc-text">Myencrypt</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B1%82%E8%A7%A3P"><span class="toc-text">求解P</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E6%B1%82%E8%A7%A3flag"><span class="toc-text">求解flag</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#PWN"><span class="toc-text">PWN</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#ez-quiz"><span class="toc-text">ez_quiz</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#stack"><span class="toc-text">stack</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#Canary"><span class="toc-text">**Canary **</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#seccomp"><span class="toc-text">seccomp</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Resverse"><span class="toc-text">Resverse</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#elec-go"><span class="toc-text">elec_go</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#flower-tea"><span class="toc-text">flower_tea</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Debug"><span class="toc-text">Debug</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%B8%80%E8%B5%B7%E5%81%9A%E6%9D%AF%E4%B8%8B%E5%8D%88%E8%8C%B6%E5%90%A7"><span class="toc-text">一起做杯下午茶吧</span></a><ol class="toc-child"><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%A2%98%E7%9B%AE%E8%80%83%E7%82%B9"><span class="toc-text">题目考点</span></a></li><li class="toc-item toc-level-4"><a class="toc-link" href="#%E9%A2%98%E8%A7%A3"><span class="toc-text">题解</span></a></li></ol></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Web"><span class="toc-text">Web</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A9%BF%E6%A2%AD%E9%9A%90%E8%97%8F%E7%9A%84%E5%AF%86%E9%92%A5"><span class="toc-text">穿梭隐藏的密钥</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#EzLogin"><span class="toc-text">EzLogin</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#Ezsignin"><span class="toc-text">Ezsignin</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#MISC"><span class="toc-text">MISC</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%AD%BE%E5%88%B0-1"><span class="toc-text">签到</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E7%A5%9E%E7%A7%98%E7%9A%84%E6%96%87%E5%AD%97"><span class="toc-text">神秘的文字</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#DNA-5"><span class="toc-text">DNA-5</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#AgedSLATE"><span class="toc-text">AgedSLATE</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#Osint"><span class="toc-text">Osint</span></a></li></ol></li></ol></nav>
+        </details>
+      </aside>
     
-    
-    <div class="post-body" itemprop="articleBody"><p>wwwww</p>
+    <article class="article-content math-content" data-article><p>wwwww</p>
 <h1 id="题目复现网站"><a href="#题目复现网站" class="headerlink" title="题目复现网站"></a>题目复现网站</h1><p><a target="_blank" rel="noopener" href="https://www.qsnctf.com/#/main/driving-range">https://www.qsnctf.com/#/main/driving-range</a></p>
 <span id="more"></span>
 
@@ -528,135 +353,40 @@
 
 <p>有一点脑洞，给各位👴跪了</p>
 <h2 id="Osint"><a href="#Osint" class="headerlink" title="Osint"></a><strong>Osint</strong></h2><p>给大家道个歉吧，这题本来是不好做的，某些原因导致可以直接识图找到了<br>Ai 识别发现并不在国内，在美国<br><img src="/../pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733588795-61b58113-b4ce-43c2-a591-7083933985fe.png" alt="image.png"><br>搜索美国标志性摩天轮一个个排查就可以找到了，因为角度比较刁钻看不到海岸线的特征会 有很多的误导项，找到最著名的几个可以佛罗里达州，直接搜佛罗里达州摩天轮就行了<br><img src="/../pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733588797-653cb50b-5944-4200-bc12-106667b15486.png" alt="image.png"><br><img src="/../pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733589123-26e938e8-844c-4a97-b678-79072e2ffd0b.png" alt="image.png"><br>朋友卡的非常好，但凡漏出红色缆车都会被秒<br><img src="/../pic/Dragon-Knight-CTF%E5%AE%98%E6%96%B9wp/1716733591050-fbd33c86-b2f2-430f-89fe-5707add8aeca.png" alt="image.png"></p>
-
-    </div>
-
-    
-    
-    
-
-    <footer class="post-footer">
-          <div class="post-tags">
-              <a href="/tags/wp/" rel="tag"># wp</a>
-          </div>
-
-        
-
-          <div class="post-nav">
-            <div class="post-nav-item">
-                <a href="/2024/07/17/%E5%89%AA%E6%9E%9D%E7%9B%B8%E5%85%B3/" rel="prev" title="剪枝相关">
-                  <i class="fa fa-angle-left"></i> 剪枝相关
-                </a>
-            </div>
-            <div class="post-nav-item">
-                <a href="/2024/08/17/DSA%E7%AD%BE%E5%90%8D/" rel="next" title="DSA签名">
-                  DSA签名 <i class="fa fa-angle-right"></i>
-                </a>
-            </div>
-          </div>
-    </footer>
-  </article>
-</div>
-
-
-
-
-
-
-</div>
-  </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-
-  <div class="copyright">
-    &copy; 
-    <span itemprop="copyrightYear">2026</span>
-    <span class="with-love">
-      <i class="fa fa-heart"></i>
-    </span>
-    <span class="author" itemprop="copyrightHolder">mi1n9</span>
+</article>
   </div>
-<div class="wordcount">
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-chart-line"></i>
-    </span>
-    <span title="站点总字数">703k</span>
-  </span>
-  <span class="post-meta-item">
-    <span class="post-meta-item-icon">
-      <i class="fa fa-coffee"></i>
-    </span>
-    <span title="站点阅读时长">21:17</span>
-  </span>
+  
+    <nav class="article-neighbors" aria-label="相邻文章">
+      
+        <a href="/2024/07/17/%E5%89%AA%E6%9E%9D%E7%9B%B8%E5%85%B3/"><span>← 较早文章</span><strong>剪枝相关</strong></a>
+      
+      
+        <a href="/2024/08/17/DSA%E7%AD%BE%E5%90%8D/"><span>较新文章 →</span><strong>DSA签名</strong></a>
+      
+    </nav>
+  
 </div>
-<div class="busuanzi-count">
-    <span class="post-meta-item" id="busuanzi_container_site_uv">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-user"></i>
-      </span>
-      <span class="site-uv" title="总访客量">
-        <span id="busuanzi_value_site_uv"></span>
-      </span>
-    </span>
-    <span class="post-meta-item" id="busuanzi_container_site_pv">
-      <span class="post-meta-item-icon">
-        <i class="fa fa-eye"></i>
-      </span>
-      <span class="site-pv" title="总访问量">
-        <span id="busuanzi_value_site_pv"></span>
-      </span>
-    </span>
-</div>
-  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/mist/" rel="noopener" target="_blank">NexT.Mist</a> 强力驱动
-  </div>
+</main>
 
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="wordmark footer-brand" href="/">
+        <span class="seal" aria-hidden="true">浮白</span>浮白载笔
+      </a>
+      <span>© 2027 mi1n9 · 由 Hexo 驱动</span>
+      <a href="#top">返回页首 <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
 
-  
-  <div class="toggle sidebar-toggle" role="button">
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-    <span class="toggle-line"></span>
-  </div>
-  <div class="sidebar-dimmer"></div>
-  <div class="back-to-top" role="button" aria-label="返回顶部">
-    <i class="fa fa-arrow-up fa-lg"></i>
-    <span>0%</span>
-  </div>
-
-<noscript>
-  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
-</noscript>
-
-
-  
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous"></script>
-<script src="/js/comments.js"></script><script src="/js/utils.js"></script><script src="/js/motion.js"></script><script src="/js/schemes/muse.js"></script><script src="/js/next-boot.js"></script>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.4.1/search.js" integrity="sha256-1kfA5uHPf65M5cphT2dvymhkuyHPQp5A53EGZOnOLmc=" crossorigin="anonymous"></script>
-<script src="/js/third-party/search/local-search.js"></script>
-
-
-
-
-
-
-
-  
-  <script async src="https://busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
-
-
-
-
-  
-
-  <script class="next-config" data-name="enableMath" type="application/json">true</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"ams","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
-<script src="/js/third-party/math/mathjax.js"></script>
-
-
+  <dialog class="search-dialog" data-search-dialog data-index="/search.xml" aria-labelledby="search-title">
+    <div class="dialog-heading">
+      <h2 id="search-title">搜索文章</h2>
+      <form method="dialog"><button type="submit" class="icon-button" aria-label="关闭搜索">×</button></form>
+    </div>
+    <input class="search-input" type="search" aria-label="搜索关键词" placeholder="输入文章标题或关键词" autocomplete="off" autofocus>
+    <p class="search-status" aria-live="polite"></p>
+    <ul class="search-results"></ul>
+  </dialog>
 
 </body>
 </html>
